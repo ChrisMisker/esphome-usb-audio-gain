@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.1.1
+
+### Changed
+
+- Rebased on the `usb_audio` component of ESPHome **2026.11.2**. This brings in the upstream speaker fix
+  "Keep the speaker's ring count from wrapping after a volume change"
+  ([esphome#23358](https://github.com/esphome/esphome/pull/23358)), which this component would otherwise hide. Only
+  the speaker changed upstream; the gain features are unchanged.
+
 ## v0.1.0
 
 First release, based on the `usb_audio` component of ESPHome **2026.11.0**.

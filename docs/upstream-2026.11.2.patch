@@ -1,6 +1,6 @@
 diff -ruN a/esphome/components/usb_audio/microphone/__init__.py b/esphome/components/usb_audio/microphone/__init__.py
---- a/esphome/components/usb_audio/microphone/__init__.py	2026-11-24 11:45:56
-+++ b/esphome/components/usb_audio/microphone/__init__.py	2026-11-24 11:45:56
+--- a/esphome/components/usb_audio/microphone/__init__.py	2026-12-04 06:14:42
++++ b/esphome/components/usb_audio/microphone/__init__.py	2026-12-04 06:14:43
 @@ -20,6 +20,11 @@
      "USBAudioMicrophone", microphone.Microphone, cg.Component
  )
@@ -32,8 +32,8 @@ diff -ruN a/esphome/components/usb_audio/microphone/__init__.py b/esphome/compon
 +    if (gain := config.get(CONF_HARDWARE_GAIN)) is not None:
 +        cg.add(hub.set_microphone_hardware_gain(round(gain * 256)))
 diff -ruN a/esphome/components/usb_audio/microphone/usb_audio_microphone.cpp b/esphome/components/usb_audio/microphone/usb_audio_microphone.cpp
---- a/esphome/components/usb_audio/microphone/usb_audio_microphone.cpp	2026-11-24 11:45:56
-+++ b/esphome/components/usb_audio/microphone/usb_audio_microphone.cpp	2026-11-24 11:45:56
+--- a/esphome/components/usb_audio/microphone/usb_audio_microphone.cpp	2026-12-04 06:14:42
++++ b/esphome/components/usb_audio/microphone/usb_audio_microphone.cpp	2026-12-04 06:14:43
 @@ -4,6 +4,8 @@
  
  #include "esphome/core/log.h"
@@ -56,7 +56,7 @@ diff -ruN a/esphome/components/usb_audio/microphone/usb_audio_microphone.cpp b/e
  void USBAudioMicrophone::loop() {
 diff -ruN a/esphome/components/usb_audio/number/__init__.py b/esphome/components/usb_audio/number/__init__.py
 --- a/esphome/components/usb_audio/number/__init__.py	1970-01-01 01:00:00
-+++ b/esphome/components/usb_audio/number/__init__.py	2026-11-24 11:45:56
++++ b/esphome/components/usb_audio/number/__init__.py	2026-12-04 06:14:43
 @@ -0,0 +1,77 @@
 +import esphome.codegen as cg
 +from esphome.components import number
@@ -137,7 +137,7 @@ diff -ruN a/esphome/components/usb_audio/number/__init__.py b/esphome/components
 +        cg.add(var.set_restore_value(True))
 diff -ruN a/esphome/components/usb_audio/number/usb_audio_gain_number.cpp b/esphome/components/usb_audio/number/usb_audio_gain_number.cpp
 --- a/esphome/components/usb_audio/number/usb_audio_gain_number.cpp	1970-01-01 01:00:00
-+++ b/esphome/components/usb_audio/number/usb_audio_gain_number.cpp	2026-11-24 11:45:56
++++ b/esphome/components/usb_audio/number/usb_audio_gain_number.cpp	2026-12-04 06:14:43
 @@ -0,0 +1,68 @@
 +#include "usb_audio_gain_number.h"
 +
@@ -209,7 +209,7 @@ diff -ruN a/esphome/components/usb_audio/number/usb_audio_gain_number.cpp b/esph
 +#endif
 diff -ruN a/esphome/components/usb_audio/number/usb_audio_gain_number.h b/esphome/components/usb_audio/number/usb_audio_gain_number.h
 --- a/esphome/components/usb_audio/number/usb_audio_gain_number.h	1970-01-01 01:00:00
-+++ b/esphome/components/usb_audio/number/usb_audio_gain_number.h	2026-11-24 11:45:56
++++ b/esphome/components/usb_audio/number/usb_audio_gain_number.h	2026-12-04 06:14:43
 @@ -0,0 +1,38 @@
 +#pragma once
 +
@@ -251,7 +251,7 @@ diff -ruN a/esphome/components/usb_audio/number/usb_audio_gain_number.h b/esphom
 +#endif
 diff -ruN a/esphome/components/usb_audio/uac_control.cpp b/esphome/components/usb_audio/uac_control.cpp
 --- a/esphome/components/usb_audio/uac_control.cpp	1970-01-01 01:00:00
-+++ b/esphome/components/usb_audio/uac_control.cpp	2026-11-24 11:45:56
++++ b/esphome/components/usb_audio/uac_control.cpp	2026-12-04 06:14:43
 @@ -0,0 +1,356 @@
 +#include "uac_control.h"
 +
@@ -611,7 +611,7 @@ diff -ruN a/esphome/components/usb_audio/uac_control.cpp b/esphome/components/us
 +#endif
 diff -ruN a/esphome/components/usb_audio/uac_control.h b/esphome/components/usb_audio/uac_control.h
 --- a/esphome/components/usb_audio/uac_control.h	1970-01-01 01:00:00
-+++ b/esphome/components/usb_audio/uac_control.h	2026-11-24 11:45:56
++++ b/esphome/components/usb_audio/uac_control.h	2026-12-04 06:14:43
 @@ -0,0 +1,106 @@
 +#pragma once
 +
@@ -720,8 +720,8 @@ diff -ruN a/esphome/components/usb_audio/uac_control.h b/esphome/components/usb_
 +
 +#endif
 diff -ruN a/esphome/components/usb_audio/usb_audio.cpp b/esphome/components/usb_audio/usb_audio.cpp
---- a/esphome/components/usb_audio/usb_audio.cpp	2026-11-24 11:45:56
-+++ b/esphome/components/usb_audio/usb_audio.cpp	2026-11-24 11:45:56
+--- a/esphome/components/usb_audio/usb_audio.cpp	2026-12-04 06:14:41
++++ b/esphome/components/usb_audio/usb_audio.cpp	2026-12-04 06:14:43
 @@ -10,6 +10,8 @@
  #include "esphome/core/hal.h"
  #include "esphome/core/log.h"
@@ -1095,8 +1095,8 @@ diff -ruN a/esphome/components/usb_audio/usb_audio.cpp b/esphome/components/usb_
  
  bool USBAudioComponent::apply_pending_speaker_controls_() {
 diff -ruN a/esphome/components/usb_audio/usb_audio.h b/esphome/components/usb_audio/usb_audio.h
---- a/esphome/components/usb_audio/usb_audio.h	2026-11-24 11:45:56
-+++ b/esphome/components/usb_audio/usb_audio.h	2026-11-24 11:45:56
+--- a/esphome/components/usb_audio/usb_audio.h	2026-12-04 06:14:41
++++ b/esphome/components/usb_audio/usb_audio.h	2026-12-04 06:14:43
 @@ -9,6 +9,7 @@
  
  #include "esphome/components/audio/audio.h"

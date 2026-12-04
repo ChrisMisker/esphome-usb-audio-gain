@@ -4,7 +4,7 @@ esphome:
   name: usb-audio-gain-example
 
 external_components:
-  - source: github://ChrisMisker/esphome-usb-audio-gain@v0.1.0
+  - source: github://ChrisMisker/esphome-usb-audio-gain@v0.1.1
     components: [usb_audio]
 
 esp32:
