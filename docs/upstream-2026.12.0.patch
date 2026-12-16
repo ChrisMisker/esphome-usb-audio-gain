@@ -1,6 +1,6 @@
 diff -ruN a/esphome/components/usb_audio/microphone/__init__.py b/esphome/components/usb_audio/microphone/__init__.py
---- a/esphome/components/usb_audio/microphone/__init__.py	2026-12-04 06:14:42
-+++ b/esphome/components/usb_audio/microphone/__init__.py	2026-12-04 06:14:43
+--- a/esphome/components/usb_audio/microphone/__init__.py	2026-12-12 20:19:00
++++ b/esphome/components/usb_audio/microphone/__init__.py	2026-12-12 20:19:03
 @@ -20,6 +20,11 @@
      "USBAudioMicrophone", microphone.Microphone, cg.Component
  )
@@ -13,7 +13,7 @@ diff -ruN a/esphome/components/usb_audio/microphone/__init__.py b/esphome/compon
  # Keep in sync with USBAudioMicrophone::READ_TIMEOUT_MS in usb_audio_microphone.h
  READ_PERIOD_MS = 20
  
-@@ -35,6 +40,11 @@
+@@ -42,6 +47,11 @@
      microphone.MICROPHONE_SCHEMA.extend(stream_schema(16000, 1)).extend(
          {
              cv.GenerateID(): cv.declare_id(USBAudioMicrophone),
@@ -25,15 +25,15 @@ diff -ruN a/esphome/components/usb_audio/microphone/__init__.py b/esphome/compon
          }
      ),
      set_stream_limits,
-@@ -54,3 +64,5 @@
+@@ -64,3 +74,5 @@
      hub = await cg.get_variable(config[CONF_USB_AUDIO_ID])
      await cg.register_parented(var, hub)
      cg.add(hub.register_microphone(var))
 +    if (gain := config.get(CONF_HARDWARE_GAIN)) is not None:
 +        cg.add(hub.set_microphone_hardware_gain(round(gain * 256)))
 diff -ruN a/esphome/components/usb_audio/microphone/usb_audio_microphone.cpp b/esphome/components/usb_audio/microphone/usb_audio_microphone.cpp
---- a/esphome/components/usb_audio/microphone/usb_audio_microphone.cpp	2026-12-04 06:14:42
-+++ b/esphome/components/usb_audio/microphone/usb_audio_microphone.cpp	2026-12-04 06:14:43
+--- a/esphome/components/usb_audio/microphone/usb_audio_microphone.cpp	2026-12-12 20:19:00
++++ b/esphome/components/usb_audio/microphone/usb_audio_microphone.cpp	2026-12-12 20:19:03
 @@ -4,6 +4,8 @@
  
  #include "esphome/core/log.h"
@@ -43,7 +43,7 @@ diff -ruN a/esphome/components/usb_audio/microphone/usb_audio_microphone.cpp b/e
  #include <algorithm>
  #include <cinttypes>
  
-@@ -35,6 +37,10 @@
+@@ -34,6 +36,10 @@
                  "  Buffer size: %" PRIu32,
                  this->audio_stream_info_.get_sample_rate(), this->audio_stream_info_.get_bits_per_sample(),
                  this->audio_stream_info_.get_channels(), this->buffer_size_);
@@ -56,7 +56,7 @@ diff -ruN a/esphome/components/usb_audio/microphone/usb_audio_microphone.cpp b/e
  void USBAudioMicrophone::loop() {
 diff -ruN a/esphome/components/usb_audio/number/__init__.py b/esphome/components/usb_audio/number/__init__.py
 --- a/esphome/components/usb_audio/number/__init__.py	1970-01-01 01:00:00
-+++ b/esphome/components/usb_audio/number/__init__.py	2026-12-04 06:14:43
++++ b/esphome/components/usb_audio/number/__init__.py	2026-12-12 20:19:03
 @@ -0,0 +1,77 @@
 +import esphome.codegen as cg
 +from esphome.components import number
@@ -137,7 +137,7 @@ diff -ruN a/esphome/components/usb_audio/number/__init__.py b/esphome/components
 +        cg.add(var.set_restore_value(True))
 diff -ruN a/esphome/components/usb_audio/number/usb_audio_gain_number.cpp b/esphome/components/usb_audio/number/usb_audio_gain_number.cpp
 --- a/esphome/components/usb_audio/number/usb_audio_gain_number.cpp	1970-01-01 01:00:00
-+++ b/esphome/components/usb_audio/number/usb_audio_gain_number.cpp	2026-12-04 06:14:43
++++ b/esphome/components/usb_audio/number/usb_audio_gain_number.cpp	2026-12-12 20:19:03
 @@ -0,0 +1,68 @@
 +#include "usb_audio_gain_number.h"
 +
@@ -209,7 +209,7 @@ diff -ruN a/esphome/components/usb_audio/number/usb_audio_gain_number.cpp b/esph
 +#endif
 diff -ruN a/esphome/components/usb_audio/number/usb_audio_gain_number.h b/esphome/components/usb_audio/number/usb_audio_gain_number.h
 --- a/esphome/components/usb_audio/number/usb_audio_gain_number.h	1970-01-01 01:00:00
-+++ b/esphome/components/usb_audio/number/usb_audio_gain_number.h	2026-12-04 06:14:43
++++ b/esphome/components/usb_audio/number/usb_audio_gain_number.h	2026-12-12 20:19:03
 @@ -0,0 +1,38 @@
 +#pragma once
 +
@@ -251,7 +251,7 @@ diff -ruN a/esphome/components/usb_audio/number/usb_audio_gain_number.h b/esphom
 +#endif
 diff -ruN a/esphome/components/usb_audio/uac_control.cpp b/esphome/components/usb_audio/uac_control.cpp
 --- a/esphome/components/usb_audio/uac_control.cpp	1970-01-01 01:00:00
-+++ b/esphome/components/usb_audio/uac_control.cpp	2026-12-04 06:14:43
++++ b/esphome/components/usb_audio/uac_control.cpp	2026-12-12 20:19:03
 @@ -0,0 +1,356 @@
 +#include "uac_control.h"
 +
@@ -611,7 +611,7 @@ diff -ruN a/esphome/components/usb_audio/uac_control.cpp b/esphome/components/us
 +#endif
 diff -ruN a/esphome/components/usb_audio/uac_control.h b/esphome/components/usb_audio/uac_control.h
 --- a/esphome/components/usb_audio/uac_control.h	1970-01-01 01:00:00
-+++ b/esphome/components/usb_audio/uac_control.h	2026-12-04 06:14:43
++++ b/esphome/components/usb_audio/uac_control.h	2026-12-12 20:19:03
 @@ -0,0 +1,106 @@
 +#pragma once
 +
@@ -720,9 +720,9 @@ diff -ruN a/esphome/components/usb_audio/uac_control.h b/esphome/components/usb_
 +
 +#endif
 diff -ruN a/esphome/components/usb_audio/usb_audio.cpp b/esphome/components/usb_audio/usb_audio.cpp
---- a/esphome/components/usb_audio/usb_audio.cpp	2026-12-04 06:14:41
-+++ b/esphome/components/usb_audio/usb_audio.cpp	2026-12-04 06:14:43
-@@ -10,6 +10,8 @@
+--- a/esphome/components/usb_audio/usb_audio.cpp	2026-12-12 20:19:02
++++ b/esphome/components/usb_audio/usb_audio.cpp	2026-12-12 20:19:03
+@@ -11,6 +11,8 @@
  #include "esphome/core/hal.h"
  #include "esphome/core/log.h"
  
@@ -731,7 +731,7 @@ diff -ruN a/esphome/components/usb_audio/usb_audio.cpp b/esphome/components/usb_
  extern "C" {
  #include "esp_err.h"
  }
-@@ -48,6 +50,31 @@
+@@ -51,6 +53,31 @@
    return std::find(alt.sample_freq, alt.sample_freq + count, sample_rate) != alt.sample_freq + count;
  }
  
@@ -763,7 +763,7 @@ diff -ruN a/esphome/components/usb_audio/usb_audio.cpp b/esphome/components/usb_
  void USBAudioComponent::setup() {
    this->event_queue_ = xQueueCreateStatic(EVENT_QUEUE_LENGTH, sizeof(USBAudioEvent), this->event_queue_storage_.data(),
                                            &this->event_queue_struct_);
-@@ -296,6 +323,15 @@
+@@ -307,6 +334,15 @@
      case USBAudioEvent::Type::CLOSED:
        this->on_closed_(event, now);
        break;
@@ -779,7 +779,7 @@ diff -ruN a/esphome/components/usb_audio/usb_audio.cpp b/esphome/components/usb_
    }
  }
  
-@@ -378,6 +414,10 @@
+@@ -396,6 +432,10 @@
      this->handle_disconnect_(event.handle);
      return;
    }
@@ -790,7 +790,7 @@ diff -ruN a/esphome/components/usb_audio/usb_audio.cpp b/esphome/components/usb_
    // The device that was being opened is still here, so a connect deferred meanwhile was a duplicate.
    ep.connect_deferred = false;
    if (ep.active) {
-@@ -631,6 +671,10 @@
+@@ -651,6 +691,10 @@
        esp_err_t err = uac_host_device_open(&dev_cfg, &handle);
        if (err != ESP_OK) {
          ESP_LOGE(TAG, "Failed to open %s interface: %s", LOG_STR_ARG(name), esp_err_to_name(err));
@@ -801,7 +801,7 @@ diff -ruN a/esphome/components/usb_audio/usb_audio.cpp b/esphome/components/usb_
        }
        result.type = USBAudioEvent::Type::OPENED;
        result.ok = err == ESP_OK;
-@@ -644,7 +688,19 @@
+@@ -664,7 +708,19 @@
        result.type = USBAudioEvent::Type::STARTED;
        uac_host_stream_config_t stm_cfg{};
        if (this->populate_stream_config_(op.endpoint, op.handle, stm_cfg, result.rejected)) {
@@ -821,7 +821,7 @@ diff -ruN a/esphome/components/usb_audio/usb_audio.cpp b/esphome/components/usb_
          // Already started or active is ESP_OK; ESP_ERR_INVALID_STATE means the interface is not ready.
          result.ok = err == ESP_OK;
          // The host cannot allocate the endpoint's pipe, for example when its max packet size exceeds the USB FIFO.
-@@ -701,6 +757,16 @@
+@@ -721,6 +777,16 @@
        this->post_event_(result);
        return;
      }
@@ -838,7 +838,7 @@ diff -ruN a/esphome/components/usb_audio/usb_audio.cpp b/esphome/components/usb_
      case Op::Type::CONTROLS: {
        // Cleared first, so a change made during the transfer queues another op.
        this->controls_queued_ = false;
-@@ -765,29 +831,239 @@
+@@ -785,29 +851,239 @@
    }
    ESP_LOGW(TAG, "%s interface %u does not support requested format (channels=%u bits=%u sample_rate=%" PRIu32 " Hz)",
             LOG_STR_ARG(name), dev_info.iface_num, channels, bits, sample_rate);
@@ -1095,8 +1095,8 @@ diff -ruN a/esphome/components/usb_audio/usb_audio.cpp b/esphome/components/usb_
  
  bool USBAudioComponent::apply_pending_speaker_controls_() {
 diff -ruN a/esphome/components/usb_audio/usb_audio.h b/esphome/components/usb_audio/usb_audio.h
---- a/esphome/components/usb_audio/usb_audio.h	2026-12-04 06:14:41
-+++ b/esphome/components/usb_audio/usb_audio.h	2026-12-04 06:14:43
+--- a/esphome/components/usb_audio/usb_audio.h	2026-12-12 20:19:03
++++ b/esphome/components/usb_audio/usb_audio.h	2026-12-12 20:19:03
 @@ -9,6 +9,7 @@
  
  #include "esphome/components/audio/audio.h"
@@ -1121,7 +1121,7 @@ diff -ruN a/esphome/components/usb_audio/usb_audio.h b/esphome/components/usb_au
  /// A speaker or microphone platform that streams through the hub. The hub calls it on the main loop only.
  class USBAudioStream {
   public:
-@@ -65,6 +75,8 @@
+@@ -66,6 +76,8 @@
      STARTED,
      RESUMED,
      CLOSED,
@@ -1130,7 +1130,7 @@ diff -ruN a/esphome/components/usb_audio/usb_audio.h b/esphome/components/usb_au
    };
  
    uac_host_device_handle_t handle{nullptr};
-@@ -100,6 +112,29 @@
+@@ -109,6 +121,29 @@
    void set_speaker_volume_level(float volume);
    void set_speaker_mute_state(bool mute_state);
  
@@ -1160,7 +1160,7 @@ diff -ruN a/esphome/components/usb_audio/usb_audio.h b/esphome/components/usb_au
    // Safe from any task. While the worker holds the driver for a control transfer, these wait for it within timeout_ms
    // and return ESP_ERR_TIMEOUT if it is still busy, instead of blocking on the driver's interface lock for seconds.
    esp_err_t read_microphone(uint8_t *buffer, size_t size, size_t *bytes_read, uint32_t timeout_ms);
-@@ -158,6 +193,8 @@
+@@ -167,6 +202,8 @@
        SUSPEND,
        CLOSE,
        CONTROLS,
@@ -1169,7 +1169,7 @@ diff -ruN a/esphome/components/usb_audio/usb_audio.h b/esphome/components/usb_au
      };
  
      uac_host_device_handle_t handle{nullptr};
-@@ -203,6 +240,12 @@
+@@ -212,6 +249,12 @@
    /// Send pending volume and mute; returns true when one should be retried later.
    bool apply_pending_speaker_controls_();
    bool apply_control_(ControlState &control, esp_err_t err, const LogString *name);
@@ -1182,10 +1182,10 @@ diff -ruN a/esphome/components/usb_audio/usb_audio.h b/esphome/components/usb_au
  
    static void driver_event_stub(uint8_t addr, uint8_t iface_num, uac_host_driver_event_t event, void *user_data);
    static void device_event_stub(uac_host_device_handle_t handle, uac_host_device_event_t event, void *user_data);
-@@ -232,6 +275,20 @@
-   std::atomic<bool> driver_busy_{false};
+@@ -242,6 +285,20 @@
    std::atomic<uint8_t> driver_users_{0};
    bool uac_installed_{false};
+   bool speaker_open_retry_allowed_{false};
 +  int16_t microphone_gain_{0};
 +  bool microphone_gain_configured_{false};
 +  // hardware_gain is configured or a gain number exists.

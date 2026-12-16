@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.2.0
+
+For ESPHome **2026.12.x**. Use v0.1.1 with ESPHome 2026.11.x.
+
+### Changed
+
+- Rebased on the `usb_audio` component of ESPHome 2026.12.0. It brings in the upstream changes that this component
+  would otherwise hide: `usb_host_uac` 1.5.1 with the driver's ring buffer in PSRAM, static microphone buffers, speaker
+  availability, and speaker drain and ring count fixes. The gain features are unchanged.
+
 ## v0.1.1
 
 ### Changed

@@ -21,7 +21,7 @@ Everything else in `usb_audio` (speaker, microphone, formats, buffering) is unch
 
 | | |
 |---|---|
-| ESPHome | **2026.11.x**, tested up to 2026.11.2 (based on the `usb_audio` component of 2026.11.2) |
+| ESPHome | **2026.12.x** (based on the `usb_audio` component of 2026.12.0); see the version table below |
 | Framework | ESP-IDF |
 | Chips | ESP32 variants with USB OTG host (ESP32-S2, ESP32-S3, ESP32-P4) |
 | USB devices | UAC 1.0 devices with a Feature Unit volume control on the capture path |
@@ -31,11 +31,18 @@ Everything else in `usb_audio` (speaker, microphone, formats, buffering) is unch
 > `usb_audio` in later ESPHome releases will not reach you while you use this component. Check this repository for a
 > release that matches your ESPHome version.
 
+Pick the release that matches your ESPHome version:
+
+| ESPHome | Component release |
+|---|---|
+| 2026.12.x | v0.2.x |
+| 2026.11.x | v0.1.1 |
+
 ## Installation
 
 ```yaml
 external_components:
-  - source: github://ChrisMisker/esphome-usb-audio-gain@v0.1.1
+  - source: github://ChrisMisker/esphome-usb-audio-gain@v0.2.0
     components: [usb_audio]
 ```
 
@@ -150,8 +157,8 @@ path`, and otherwise works normally.
 
 This addresses the feature request in
 [esphome/discussions#3973](https://github.com/orgs/esphome/discussions/3973). The plan is to propose it for inclusion in
-ESPHome itself; [`docs/upstream-2026.11.2.patch`](docs/upstream-2026.11.2.patch) is the full diff against the
-`usb_audio` component of ESPHome 2026.11.2.
+ESPHome itself; [`docs/upstream-2026.12.0.patch`](docs/upstream-2026.12.0.patch) is the full diff against the
+`usb_audio` component of ESPHome 2026.12.0.
 
 ## License
 
